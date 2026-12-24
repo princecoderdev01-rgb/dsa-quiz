@@ -9,9 +9,9 @@ npm install
 npm run dev
 ```
 
-## Add questions
+## Add or update questions
 
-Add a JSON file under `src/data/questions/`, then import it and append it to the `questions` array in `src/data/questions/index.ts`. The interface does not need to change.
+**All game content lives in one file: `src/data/questions/question-bank.json`.** Add a new object to its array, edit an existing object, commit and redeploy. You do not need to touch the UI or TypeScript files.
 
 ### Pattern / problem question
 
@@ -35,19 +35,26 @@ Add a JSON file under `src/data/questions/`, then import it and append it to the
 
 ### Debug question
 
-Use `mode: "debug"` and add `expectedFix` containing one valid corrected C++ solution. The player types the corrected code. The checker ignores whitespace and capitalization but otherwise checks the submitted code against `expectedFix`, so keep the expected fix focused and deterministic.
+Use `"mode": "debug"` and include `expectedFix` with one valid corrected C++ solution. The player rewrites the code. The checker ignores whitespace and letter case, but preserves punctuation and operators.
 
-## Game modes
+### Supported values
 
-- `pattern`: type the DSA pattern.
-- `problem`: type the coding problem name.
-- `debug`: rewrite the corrected code.
+- `mode`: `pattern`, `problem`, or `debug`
+- `difficulty`: `Easy`, `Medium`, or `Hard`
+- `language`: currently `cpp`
 
-Difficulty values: `Easy`, `Medium`, `Hard`.
+Every question needs a unique `id`, `title`, `topic`, `prompt`, `code`, `answer`, `hint`, `explanation`, and `tags`. Use `acceptedAnswers` for alternate typed answer spellings. Debug questions also need `expectedFix`.
 
-## Browser storage
+## Features
 
-Progress is stored locally in `localStorage` under `dsa-arena-stats`. It is per browser/device. No accounts, API routes or database are used.
+- Typed pattern and problem-name recognition (not multiple choice).
+- Corrected-code submission for debugging rounds.
+- Difficulty and topic filters.
+- Random question order without repeats until the available pool is exhausted.
+- Review incorrectly answered questions.
+- Browser-only progress stored in localStorage under `dsa-arena-stats`.
+
+No database, API routes, authentication or server-side persistence.
 
 ## Deploy
 
