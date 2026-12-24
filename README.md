@@ -1,6 +1,6 @@
 # DSA Arena
 
-A lightweight, frontend-only DSA quiz game built with Next.js, TypeScript and browser localStorage.
+A frontend-only DSA recognition and debugging game built with Next.js, TypeScript and browser localStorage.
 
 ## Run locally
 
@@ -9,16 +9,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+## Add questions
 
-## Add a question
+Add a JSON file under `src/data/questions/`, then import it and append it to the `questions` array in `src/data/questions/index.ts`. The interface does not need to change.
 
-1. Create a JSON file in `src/data/questions/`.
-2. Follow the schema below.
-3. Import the JSON file in `src/data/questions/index.ts` and add it to the `questions` array.
-4. Commit and redeploy. No UI code changes are needed.
-
-### Question schema
+### Pattern / problem question
 
 ```json
 {
@@ -28,36 +23,32 @@ Open http://localhost:3000.
   "difficulty": "Medium",
   "topic": "Arrays",
   "language": "cpp",
-  "prompt": "Which pattern is used?",
+  "prompt": "Study the code. Which pattern is being used?",
   "code": "int left = 0;\\nfor (int right = 0; right < n; right++) { /* ... */ }",
-  "options": ["Sliding Window", "Two Pointers", "Binary Search", "Prefix Sum"],
   "answer": "Sliding Window",
+  "acceptedAnswers": ["Variable Size Sliding Window"],
   "hint": "Watch how the boundaries move.",
-  "explanation": "Explain the reasoning here.",
+  "explanation": "Explain the reasoning.",
   "tags": ["arrays"]
 }
 ```
 
-### Supported modes
+### Debug question
 
-- `pattern`: identify the DSA pattern.
-- `problem`: identify the coding problem.
-- `debug`: identify the bug.
+Use `mode: "debug"` and add `expectedFix` containing one valid corrected C++ solution. The player types the corrected code. The checker ignores whitespace and capitalization but otherwise checks the submitted code against `expectedFix`, so keep the expected fix focused and deterministic.
 
-### Difficulty
+## Game modes
 
-Use `Easy`, `Medium` or `Hard`.
+- `pattern`: type the DSA pattern.
+- `problem`: type the coding problem name.
+- `debug`: rewrite the corrected code.
 
-## Progress storage
+Difficulty values: `Easy`, `Medium`, `Hard`.
 
-Progress is stored in the browser under the localStorage key `dsa-arena-stats`. It is local to each browser/device and can be cleared by clearing site data.
+## Browser storage
 
-## Deployment
+Progress is stored locally in `localStorage` under `dsa-arena-stats`. It is per browser/device. No accounts, API routes or database are used.
 
-Import the GitHub repository into Vercel. Use the default Next.js build settings. Every push to the connected deployment branch triggers a new deployment.
+## Deploy
 
-## Architecture
-
-- `app/`: Next.js application and styles.
-- `src/data/questions/`: question bank and typed registry.
-- No API routes, database, authentication or server-side persistence.
+Import this repository into Vercel and use the standard Next.js settings. Pushes to the connected branch trigger redeployment.
