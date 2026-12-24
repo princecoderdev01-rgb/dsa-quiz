@@ -79,7 +79,7 @@ export default function Home() {
       </div>
       <div className="answer-card"><div className="answer-title"><div><div className="eyebrow">YOUR CALL</div><h2>{mode==="debug"?"What's the bug?":mode==="pattern"?"Identify the pattern":"Name the problem"}</h2></div><span className="answer-step">SELECT ONE</span></div>
         <div className="options-grid">{active.options.map((option,i)=>{const right=revealed&&option===active.answer;const wrong=revealed&&option===selected&&option!==active.answer;return <button key={option} onClick={()=>!revealed&&setSelected(option)} disabled={revealed} className={"option "+(selected===option?"selected ":"")+(right?"correct ":"")+(wrong?"wrong":"")}>
-          <span className="option-letter">{String.fromCharCode(65+i)}</span><span>{option}</span>{right&&<Check size={17}/ >}{wrong&&<X size={17}/>}
+          <span className="option-letter">{String.fromCharCode(65+i)}</span><span>{option}</span>{right&&<Check size={17}/>}{wrong&&<X size={17}/>}
         </button>;})}</div>
         {!revealed?<button className="primary-button" disabled={!selected} onClick={submit}>Lock in answer <ArrowRight size={17}/></button>:
           <div className={"feedback "+(selected===active.answer?"feedback-good":"feedback-bad")}><div className="feedback-head">{selected===active.answer?<><Check size={18}/> That's right. Nice read.</>:<><X size={18}/> Not quite. Learn the signal.</>}</div>
