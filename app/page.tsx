@@ -26,6 +26,7 @@ export default function Home() {
   const [screen,setScreen]=useState<"home"|"game"|"review">("home");
   const [difficulty,setDifficulty]=useState("All");
   const [topic,setTopic]=useState("All");
+  const [company,setCompany]=useState("All");
   const [reviewOnly,setReviewOnly]=useState(false);
   const [sessionIds,setSessionIds]=useState<string[]>([]);
 
@@ -33,14 +34,15 @@ export default function Home() {
   useEffect(()=>{localStorage.setItem("dsa-arena-stats",JSON.stringify(stats));},[stats]);
 
   const topics=["All",...Array.from(new Set(questions.map(q=>q.topic))).sort()];
-  const available=useMemo(()=>questions.filter(q=>q.mode===mode&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)&&(!reviewOnly||stats.incorrect.includes(q.id))),[mode,difficulty,topic,reviewOnly,stats.incorrect]);
+  const companies=["All",...Array.from(new Set(questions.flatMap(q=>q.company?[q.company]:[]))).sort()];
+  const available=useMemo(()=>questions.filter(q=>q.mode===mode&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)&&(company==="All"||q.company===company)&&(!reviewOnly||stats.incorrect.includes(q.id))),[mode,difficulty,topic,company,reviewOnly,stats.incorrect]);
   const completedCount=stats.completed.filter(id=>questions.some(q=>q.id===id)).length;
   const accuracy=stats.answered?Math.round(stats.correct/stats.answered*100):0;
   const remainingMistakes=stats.incorrect.filter(id=>questions.some(q=>q.id===id)).length;
 
   function startGame(nextMode:GameMode,review=false) {
     setMode(nextMode);setReviewOnly(review);
-    const candidates=questions.filter(q=>q.mode===nextMode&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)&&(!review||stats.incorrect.includes(q.id)));
+    const candidates=questions.filter(q=>q.mode===nextMode&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)&&(company==="All"||q.company===company)&&(!review||stats.incorrect.includes(q.id)));
     if(!candidates.length)return;
     const fresh=candidates.filter(q=>!sessionIds.includes(q.id));
     const chosen=fresh.length?fresh[Math.floor(Math.random()*fresh.length)]:candidates[Math.floor(Math.random()*candidates.length)];
@@ -90,13 +92,14 @@ export default function Home() {
         <div className="stat-card"><label>BEST STREAK</label><strong>{stats.bestStreak} <Flame size={20} className="flame"/></strong><span>{stats.streak} current streak</span></div>
       </section>
       <section className="section-heading"><div><div className="eyebrow">CHOOSE YOUR CHALLENGE</div><h2>Pick a game mode</h2></div><span className="question-count">{questions.length} QUESTIONS LOADED</span></section>
-      <section className="mode-grid">{modes.map((item,index)=>{const Icon=item.icon;const count=questions.filter(q=>q.mode===item.id&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)).length;return <button className="mode-card" key={item.id} onClick={()=>startGame(item.id)} disabled={!count}>
+      <section className="mode-grid">{modes.map((item,index)=>{const Icon=item.icon;const count=questions.filter(q=>q.mode===item.id&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)&&(company==="All"||q.company===company)).length;return <button className="mode-card" key={item.id} onClick={()=>startGame(item.id)} disabled={!count}>
         <div className="mode-card-top"><span className="mode-icon"><Icon size={22}/></span><span className="mode-number">0{index+1}</span></div>
         <h3>{item.title}</h3><p>{item.detail}</p><div className="mode-card-bottom"><span>{count} {count===1?"QUESTION":"QUESTIONS"}</span><span className="circle-arrow"><ArrowRight size={17}/></span></div>
       </button>;})}</section>
       <section className="filter-panel"><div className="filter-title"><SlidersHorizontal size={16}/> FILTER YOUR PRACTICE</div>
         <label>Difficulty<select value={difficulty} onChange={e=>setDifficulty(e.target.value)}><option>All</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
         <label>Topic<select value={topic} onChange={e=>setTopic(e.target.value)}>{topics.map(t=><option key={t}>{t}</option>)}</select></label>
+        <label>Company<select value={company} onChange={e=>setCompany(e.target.value)}>{companies.map(c=><option key={c}>{c}</option>)}</select></label>
         <button className="review-button" onClick={startReview} disabled={!remainingMistakes}><RotateCcw size={15}/> Review mistakes <span>{remainingMistakes}</span></button>
       </section>
       <footer className="footer"><span>MAKE YOUR THINKING VISIBLE.</span><span>NO DATABASE · NO ACCOUNT · JUST PRACTICE</span></footer>
@@ -105,7 +108,7 @@ export default function Home() {
       <div className="review-empty"><BookOpen size={30}/><h2>No mistakes to review</h2><p>Incorrectly answered questions will appear here. Keep practicing.</p><button className="primary-button" onClick={home}>Back to arena <ArrowRight size={16}/></button></div>
     </section>:active?<section className="game-screen">
       <button className="back-link" onClick={home}><ArrowLeft size={16}/> Back to arena</button>
-      <div className="game-heading"><div><div className="eyebrow">{mode.toUpperCase()} MODE{reviewOnly?" · REVIEW":""}</div><h1>{mode==="debug"?"Find and fix the bug":"What is this code doing?"}</h1></div><span className={"difficulty "+active.difficulty.toLowerCase()}>{active.difficulty}</span></div>
+      <div className="game-heading"><div><div className="eyebrow">{active.company?active.company.toUpperCase()+" · ":""}{mode.toUpperCase()} MODE{reviewOnly?" · REVIEW":""}</div><h1>{mode==="debug"?"Find and fix the bug":"What is this code doing?"}</h1></div><span className={"difficulty "+active.difficulty.toLowerCase()}>{active.difficulty}</span></div>
       <div className="session-meta"><span>{available.length} QUESTIONS IN THIS FILTER</span><span>{completedCount} / {questions.length} COMPLETED</span></div>
       <div className="progress-line"><span style={{width:Math.min(100,completedCount/questions.length*100)+"%"}}/></div>
       <div className="challenge-card"><div className="challenge-label"><Code2 size={15}/> CODE CHALLENGE <span>C++</span></div>
@@ -118,7 +121,7 @@ export default function Home() {
           <div className={"feedback "+(right?"feedback-good":"feedback-bad")}><div className="feedback-head">{right?<><Check size={18}/> Correct. Good recognition.</>:<><X size={18}/> Not quite. Study the signal.</>}</div>
             {active.mode!=="debug"&&<p className="correct-answer"><strong>Answer:</strong> {active.answer}</p>}
             {active.mode==="debug"&&<><p className="correct-answer"><strong>One valid fix:</strong></p><CodeView code={active.expectedFix||""}/></>}
-            <p className="challenge-reveal-title">{active.title}</p><p>{active.explanation}</p><div className="feedback-actions"><button className="primary-button" onClick={nextQuestion}>Next question <ArrowRight size={17}/></button><button className="secondary-button" onClick={()=>{setResponse("");setRevealed(false);}}>Try again</button></div>
+            <p className="challenge-reveal-title">{active.title}</p><p>{active.explanation}</p>{active.sourceUrl&&<a className="source-link" href={active.sourceUrl} target="_blank" rel="noreferrer">View company question list on Astra <ArrowRight size={13}/></a>}<div className="feedback-actions"><button className="primary-button" onClick={nextQuestion}>Next question <ArrowRight size={17}/></button><button className="secondary-button" onClick={()=>{setResponse("");setRevealed(false);}}>Try again</button></div>
           </div>}
       </div>
       <div className="game-foot"><span><Trophy size={14}/> BEST STREAK: {stats.bestStreak}</span><span>QUESTION ID: {active.id}</span></div>
