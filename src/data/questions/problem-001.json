@@ -1,8 +1,0 @@
-{
-  "id":"problem-001","mode":"problem","title":"The running prefix","difficulty":"Medium","topic":"Arrays & Hashing","language":"cpp",
-  "prompt":"Which well-known coding problem does this code most closely solve?",
-  "code":"int subarraySum(vector<int>& nums, int k) {\n    unordered_map<int, int> freq;\n    freq[0] = 1;\n    int sum = 0, count = 0;\n\n    for (int x : nums) {\n        sum += x;\n        if (freq.count(sum - k)) {\n            count += freq[sum - k];\n        }\n        freq[sum]++;\n    }\n    return count;\n}",
-  "options":["Subarray Sum Equals K","Two Sum","Maximum Subarray","Continuous Subarray Sum"],"answer":"Subarray Sum Equals K",
-  "explanation":"The map stores frequencies of prefix sums. If the current prefix sum is sum, an earlier prefix sum of sum minus k means the elements between those positions add up to k.",
-  "hint":"Focus on the expression sum - k and why its frequency is added to the answer.","tags":["prefix-sum","hash-map"]
-}
