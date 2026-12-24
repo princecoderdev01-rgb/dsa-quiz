@@ -48,7 +48,7 @@ export default function Home() {
     setResponse("");setRevealed(false);setShowHint(false);setScreen("game");
   }
   function isCorrect(q:Question,value:string) {
-    if(q.mode==="debug")return normalizeCode(value)===normalizeCode(q.expectedFix||"");
+    if(q.mode==="debug")return [q.expectedFix,...(q.acceptedFixes||[])].filter(Boolean).some(fix=>normalizeCode(value)===normalizeCode(fix));
     return [q.answer,...(q.acceptedAnswers||[])].some(answer=>normalize(value)===normalize(answer));
   }
   function submit() {
