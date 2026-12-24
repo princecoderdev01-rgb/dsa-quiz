@@ -29,10 +29,10 @@ export default function Home() {
   const [reviewOnly,setReviewOnly]=useState(false);
   const [sessionIds,setSessionIds]=useState<string[]>([]);
 
-  useEffect(()=>{try{const saved=localStorage.getItem("dsa-arena-stats");if(saved){const parsed=JSON.parse(saved);setStats({...initialStats,...parsed,incorrect:parsed.incorrect||[]});}}catch{}},[]);
+  useEffect(()=>{try{const saved=localStorage.getItem("dsa-arena-stats");if(saved){const parsed=JSON.parse(saved);setStats({...initialStats,...parsed,incorrect:parsed.incorrect||[]});}}catch{/* Ignore invalid browser storage. */}},[]);
   useEffect(()=>{localStorage.setItem("dsa-arena-stats",JSON.stringify(stats));},[stats]);
 
-  const topics=useMemo(()=>["All",...Array.from(new Set(questions.map(q=>q.topic))).sort()],[ ]);
+  const topics=["All",...Array.from(new Set(questions.map(q=>q.topic))).sort()];
   const available=useMemo(()=>questions.filter(q=>q.mode===mode&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)&&(!reviewOnly||stats.incorrect.includes(q.id))),[mode,difficulty,topic,reviewOnly,stats.incorrect]);
   const completedCount=stats.completed.filter(id=>questions.some(q=>q.id===id)).length;
   const accuracy=stats.answered?Math.round(stats.correct/stats.answered*100):0;
