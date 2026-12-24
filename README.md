@@ -51,7 +51,7 @@ For company-specific questions, optional fields are supported:
 - `sourceUrl`: source company-sheet URL shown after the answer is revealed.
 - `sourceNote`: provenance note for maintainers.
 
-The bank currently includes 8 JP Morgan and 8 Goldman Sachs company-tagged problem-recognition questions based on Astra company sheets. The C++ snippets, hints and explanations in this repo are independently authored study prompts, not copied Astra solutions. Astra describes its company tags as commonly reported questions, not official company question lists.
+The bank currently includes 8 JP Morgan and 5 Goldman Sachs company-tagged problem-recognition questions based on Astra company sheets. The C++ snippets, hints and explanations in this repo are independently authored study prompts, not copied Astra solutions. Astra describes its company tags as commonly reported questions, not official company question lists.
 
 ## Features
 
