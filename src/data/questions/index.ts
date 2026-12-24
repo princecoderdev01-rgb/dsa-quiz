@@ -13,6 +13,7 @@ export type Question = {
   answer: string;
   acceptedAnswers?: string[];
   expectedFix?: string;
+  acceptedFixes?: string[];
   explanation: string;
   hint: string;
   tags: string[];
