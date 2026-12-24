@@ -12,6 +12,7 @@ const modes = [
   {id:"debug" as GameMode,title:"Debug the snippet",subtitle:"Find and fix the mistake",icon:Bug,detail:"Read the broken code and submit a corrected version."}
 ];
 const normalize = (value:string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"");
+const normalizeCode = (value:string) => value.toLowerCase().replace(/\\s+/g,"");
 function CodeView({code}:{code:string}) {
   return <pre className="code-view"><div className="code-top"><i/><i/><i/><small>solution.cpp</small></div><code>{code}</code></pre>;
 }
@@ -47,16 +48,17 @@ export default function Home() {
     setResponse("");setRevealed(false);setShowHint(false);setScreen("game");
   }
   function isCorrect(q:Question,value:string) {
-    if(q.mode==="debug")return normalize(value)===normalize(q.expectedFix||"");
+    if(q.mode==="debug")return normalizeCode(value)===normalizeCode(q.expectedFix||"");
     return [q.answer,...(q.acceptedAnswers||[])].some(answer=>normalize(value)===normalize(answer));
   }
   function submit() {
-    if(!active||!response.trim()||revealed)return;
-    const right=isCorrect(active,response);setRevealed(true);
+    const question=active;
+    if(!question||!response.trim()||revealed)return;
+    const right=isCorrect(question,response);setRevealed(true);
     setStats(prev=>{
-      const first=!prev.completed.includes(active.id);
-      const incorrect=right?prev.incorrect.filter(id=>id!==active.id):first?[...prev.incorrect,active.id]:prev.incorrect;
-      return {answered:prev.answered+(first?1:0),correct:prev.correct+(right&&first?1:0),streak:right?prev.streak+1:0,bestStreak:Math.max(prev.bestStreak,right?prev.streak+1:0),completed:first?[...prev.completed,active.id]:prev.completed,incorrect};
+      const first=!prev.completed.includes(question.id);
+      const incorrect=right?prev.incorrect.filter(id=>id!==question.id):(prev.incorrect.includes(question.id)?prev.incorrect:[...prev.incorrect,question.id]);
+      return {answered:prev.answered+(first?1:0),correct:prev.correct+(right&&first?1:0),streak:right?prev.streak+1:0,bestStreak:Math.max(prev.bestStreak,right?prev.streak+1:0),completed:first?[...prev.completed,question.id]:prev.completed,incorrect};
     });
   }
   function nextQuestion() {
