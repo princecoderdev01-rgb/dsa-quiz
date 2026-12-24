@@ -28,3 +28,5 @@
 @media(max-width:700px){.filter-panel{align-items:stretch}.filter-panel label{flex:1;min-width:calc(50% - 8px)}.review-button{width:100%;justify-content:center}.session-meta{font-size:8px}.filter-title{margin-bottom:4px}}
 
 .challenge-reveal-title{font:600 14px var(--display);color:#e7edf5;margin:14px 0 0!important}
+
+.source-link{display:inline-flex;align-items:center;gap:6px;color:var(--lime);font-size:12px;text-decoration:none;margin-top:12px}.source-link:hover{text-decoration:underline}
