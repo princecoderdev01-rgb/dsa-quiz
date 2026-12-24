@@ -35,7 +35,7 @@ npm run dev
 
 ### Debug question
 
-Use `"mode": "debug"` and include `expectedFix` with one valid corrected C++ solution. The player rewrites the code. The checker ignores whitespace and letter case, but preserves punctuation and operators.
+Use `"mode": "debug"` and include `expectedFix` with one valid corrected C++ solution. The player rewrites the code. The checker ignores whitespace and letter case, but preserves punctuation and operators. Add `acceptedFixes` as an array when you want to accept multiple valid implementations.
 
 ### Supported values
 
