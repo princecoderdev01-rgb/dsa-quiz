@@ -90,7 +90,7 @@ export default function Home() {
         <div className="stat-card"><label>BEST STREAK</label><strong>{stats.bestStreak} <Flame size={20} className="flame"/></strong><span>{stats.streak} current streak</span></div>
       </section>
       <section className="section-heading"><div><div className="eyebrow">CHOOSE YOUR CHALLENGE</div><h2>Pick a game mode</h2></div><span className="question-count">{questions.length} QUESTIONS LOADED</span></section>
-      <section className="mode-grid">{modes.map((item,index)=>{const Icon=item.icon;const count=questions.filter(q=>q.mode===item.id).length;return <button className="mode-card" key={item.id} onClick={()=>startGame(item.id)} disabled={!count}>
+      <section className="mode-grid">{modes.map((item,index)=>{const Icon=item.icon;const count=questions.filter(q=>q.mode===item.id&&(difficulty==="All"||q.difficulty===difficulty)&&(topic==="All"||q.topic===topic)).length;return <button className="mode-card" key={item.id} onClick={()=>startGame(item.id)} disabled={!count}>
         <div className="mode-card-top"><span className="mode-icon"><Icon size={22}/></span><span className="mode-number">0{index+1}</span></div>
         <h3>{item.title}</h3><p>{item.detail}</p><div className="mode-card-bottom"><span>{count} {count===1?"QUESTION":"QUESTIONS"}</span><span className="circle-arrow"><ArrowRight size={17}/></span></div>
       </button>;})}</section>
@@ -105,7 +105,7 @@ export default function Home() {
       <div className="review-empty"><BookOpen size={30}/><h2>No mistakes to review</h2><p>Incorrectly answered questions will appear here. Keep practicing.</p><button className="primary-button" onClick={home}>Back to arena <ArrowRight size={16}/></button></div>
     </section>:active?<section className="game-screen">
       <button className="back-link" onClick={home}><ArrowLeft size={16}/> Back to arena</button>
-      <div className="game-heading"><div><div className="eyebrow">{mode.toUpperCase()} MODE · {active.topic.toUpperCase()}{reviewOnly?" · REVIEW":""}</div><h1>{active.title}</h1></div><span className={"difficulty "+active.difficulty.toLowerCase()}>{active.difficulty}</span></div>
+      <div className="game-heading"><div><div className="eyebrow">{mode.toUpperCase()} MODE{reviewOnly?" · REVIEW":""}</div><h1>{mode==="debug"?"Find and fix the bug":"What is this code doing?"}</h1></div><span className={"difficulty "+active.difficulty.toLowerCase()}>{active.difficulty}</span></div>
       <div className="session-meta"><span>{available.length} QUESTIONS IN THIS FILTER</span><span>{completedCount} / {questions.length} COMPLETED</span></div>
       <div className="progress-line"><span style={{width:Math.min(100,completedCount/questions.length*100)+"%"}}/></div>
       <div className="challenge-card"><div className="challenge-label"><Code2 size={15}/> CODE CHALLENGE <span>C++</span></div>
@@ -116,9 +116,9 @@ export default function Home() {
         {mode==="debug"?<label className="response-label">Your corrected C++ code<textarea className="code-editor" spellCheck={false} value={response} onChange={e=>setResponse(e.target.value)} disabled={revealed} placeholder={`int findLargest(vector<int>& nums) {\n    // fix the bug here\n}`}/></label>:<label className="response-label">Your answer<input className="answer-input" value={response} onChange={e=>setResponse(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")submit();}} disabled={revealed} placeholder={mode==="pattern"?"e.g. Sliding Window":"e.g. Subarray Sum Equals K"}/></label>}
         {!revealed?<button className="primary-button" disabled={!response.trim()} onClick={submit}>Submit answer <ArrowRight size={17}/></button>:
           <div className={"feedback "+(right?"feedback-good":"feedback-bad")}><div className="feedback-head">{right?<><Check size={18}/> Correct. Good recognition.</>:<><X size={18}/> Not quite. Study the signal.</>}</div>
-            {!right&&<p className="correct-answer"><strong>Expected answer:</strong> {active.mode==="debug"?"Corrected code is shown below.":active.answer}</p>}
+            {active.mode!=="debug"&&<p className="correct-answer"><strong>Answer:</strong> {active.answer}</p>}
             {active.mode==="debug"&&<><p className="correct-answer"><strong>One valid fix:</strong></p><CodeView code={active.expectedFix||""}/></>}
-            <p>{active.explanation}</p><div className="feedback-actions"><button className="primary-button" onClick={nextQuestion}>Next question <ArrowRight size={17}/></button><button className="secondary-button" onClick={()=>{setResponse("");setRevealed(false);}}>Try again</button></div>
+            <p className="challenge-reveal-title">{active.title}</p><p>{active.explanation}</p><div className="feedback-actions"><button className="primary-button" onClick={nextQuestion}>Next question <ArrowRight size={17}/></button><button className="secondary-button" onClick={()=>{setResponse("");setRevealed(false);}}>Try again</button></div>
           </div>}
       </div>
       <div className="game-foot"><span><Trophy size={14}/> BEST STREAK: {stats.bestStreak}</span><span>QUESTION ID: {active.id}</span></div>
