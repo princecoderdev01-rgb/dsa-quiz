@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pattern-001",
+    "mode": "pattern",
+    "title": "Window with a shrinking boundary",
+    "difficulty": "Easy",
+    "topic": "Arrays & Strings",
+    "language": "cpp",
+    "prompt": "Study the code. Which problem-solving pattern is being used?",
+    "code": "int left = 0;\nint best = 0;\nunordered_map<char, int> freq;\n\nfor (int right = 0; right < s.size(); right++) {\n    freq[s[right]]++;\n\n    while (freq[s[right]] > 1) {\n        freq[s[left]]--;\n        left++;\n    }\n\n    best = max(best, right - left + 1);\n}",
+    "options": [
+      "Sliding Window",
+      "Two Pointers",
+      "Binary Search",
+      "Prefix Sum"
+    ],
+    "answer": "Sliding Window",
+    "explanation": "The right pointer expands the current window. When a constraint is violated, the left pointer moves forward until the window becomes valid again. The window length updates the answer.",
+    "hint": "Look at how the right boundary expands and how the left boundary moves only when a condition is violated.",
+    "tags": [
+      "variable-size-window",
+      "hash-map"
+    ]
+  },
+  {
+    "id": "problem-001",
+    "mode": "problem",
+    "title": "The running prefix",
+    "difficulty": "Medium",
+    "topic": "Arrays & Hashing",
+    "language": "cpp",
+    "prompt": "Which well-known coding problem does this code most closely solve?",
+    "code": "int subarraySum(vector<int>& nums, int k) {\n    unordered_map<int, int> freq;\n    freq[0] = 1;\n    int sum = 0, count = 0;\n\n    for (int x : nums) {\n        sum += x;\n        if (freq.count(sum - k)) {\n            count += freq[sum - k];\n        }\n        freq[sum]++;\n    }\n    return count;\n}",
+    "options": [
+      "Subarray Sum Equals K",
+      "Two Sum",
+      "Maximum Subarray",
+      "Continuous Subarray Sum"
+    ],
+    "answer": "Subarray Sum Equals K",
+    "explanation": "The map stores frequencies of prefix sums. If the current prefix sum is sum, an earlier prefix sum of sum minus k means the elements between those positions add up to k.",
+    "hint": "Focus on the expression sum - k and why its frequency is added to the answer.",
+    "tags": [
+      "prefix-sum",
+      "hash-map"
+    ]
+  },
+  {
+    "id": "debug-001",
+    "mode": "debug",
+    "title": "The disappearing element",
+    "difficulty": "Easy",
+    "topic": "Arrays",
+    "language": "cpp",
+    "prompt": "This function should return the largest element in the array. Find and fix the bug.",
+    "code": "int findLargest(vector<int>& nums) {\n    int largest = 0;\n\n    for (int i = 0; i <= nums.size(); i++) {\n        if (nums[i] > largest) {\n            largest = nums[i];\n        }\n    }\n\n    return largest;\n}",
+    "options": [
+      "The loop condition accesses one index past the end",
+      "The comparison should use < instead of >",
+      "The function must sort the array first",
+      "The return statement is inside the wrong block"
+    ],
+    "answer": "The loop condition accesses one index past the end",
+    "explanation": "Valid vector indices range from 0 to size() - 1. Using i <= nums.size() eventually accesses nums[nums.size()], which is out of bounds. Use i < nums.size(). Also initialize largest from nums[0] if the array may contain only negative values, after checking it is non-empty.",
+    "hint": "Compare the loop condition with the valid index range of a vector.",
+    "tags": [
+      "arrays",
+      "off-by-one"
+    ],
+    "expectedFix": "int findLargest(vector<int>& nums) {\n    if (nums.empty()) return 0;\n\n    int largest = nums[0];\n\n    for (int i = 1; i < nums.size(); i++) {\n        if (nums[i] > largest) {\n            largest = nums[i];\n        }\n    }\n\n    return largest;\n}"
+  }
+]
