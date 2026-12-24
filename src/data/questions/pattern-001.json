@@ -1,8 +1,0 @@
-{
-  "id":"pattern-001","mode":"pattern","title":"Window with a shrinking boundary","difficulty":"Easy","topic":"Arrays & Strings","language":"cpp",
-  "prompt":"Study the code. Which problem-solving pattern is being used?",
-  "code":"int left = 0;\nint best = 0;\nunordered_map<char, int> freq;\n\nfor (int right = 0; right < s.size(); right++) {\n    freq[s[right]]++;\n\n    while (freq[s[right]] > 1) {\n        freq[s[left]]--;\n        left++;\n    }\n\n    best = max(best, right - left + 1);\n}",
-  "options":["Sliding Window","Two Pointers","Binary Search","Prefix Sum"],"answer":"Sliding Window",
-  "explanation":"The right pointer expands the current window. When a constraint is violated, the left pointer moves forward until the window becomes valid again. The window length updates the answer.",
-  "hint":"Look at how the right boundary expands and how the left boundary moves only when a condition is violated.","tags":["variable-size-window","hash-map"]
-}
