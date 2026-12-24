@@ -97,7 +97,7 @@
     "topic": "Stack",
     "language": "cpp",
     "prompt": "Which data-structure pattern is being used?",
-    "code": "stack<int> st;\nfor (int x : nums) {\n    while (!st.empty() && nums[st.top()] < x) {\n        answer[st.top()] = x;\n        st.pop();\n    }\n    st.push(&x - &x);\n}",
+    "code": "stack<int> st;\nfor (int i = 0; i < nums.size(); i++) {\n    while (!st.empty() && nums[st.top()] < nums[i]) {\n        answer[st.top()] = nums[i];\n        st.pop();\n    }\n    st.push(i);\n}",
     "answer": "Monotonic Stack",
     "acceptedAnswers": [
       "Monotonic stack",
