@@ -12,7 +12,7 @@ const modes = [
   {id:"debug" as GameMode,title:"Debug the snippet",subtitle:"Find and fix the mistake",icon:Bug,detail:"Read the broken code and submit a corrected version."}
 ];
 const normalize = (value:string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"");
-const normalizeCode = (value:string) => value.toLowerCase().replace(/\\s+/g,"");
+const normalizeCode = (value:string) => value.toLowerCase().replace(/\s+/g,"");
 function CodeView({code}:{code:string}) {
   return <pre className="code-view"><div className="code-top"><i/><i/><i/><small>solution.cpp</small></div><code>{code}</code></pre>;
 }
