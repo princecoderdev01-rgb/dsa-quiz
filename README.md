@@ -45,11 +45,19 @@ Use `"mode": "debug"` and include `expectedFix` with one valid corrected C++ sol
 
 Every question needs a unique `id`, `title`, `topic`, `prompt`, `code`, `answer`, `hint`, `explanation`, and `tags`. Use `acceptedAnswers` for alternate typed answer spellings. Debug questions also need `expectedFix`.
 
+For company-specific questions, optional fields are supported:
+
+- `company`: company label shown in the game and used by the Company filter.
+- `sourceUrl`: source company-sheet URL shown after the answer is revealed.
+- `sourceNote`: provenance note for maintainers.
+
+The bank currently includes 8 JP Morgan and 8 Goldman Sachs company-tagged problem-recognition questions based on Astra company sheets. The C++ snippets, hints and explanations in this repo are independently authored study prompts, not copied Astra solutions. Astra describes its company tags as commonly reported questions, not official company question lists.
+
 ## Features
 
 - Typed pattern and problem-name recognition (not multiple choice).
 - Corrected-code submission for debugging rounds.
-- Difficulty and topic filters.
+- Difficulty, topic and company filters.
 - Random question order without repeats until the available pool is exhausted.
 - Review incorrectly answered questions.
 - Browser-only progress stored in localStorage under `dsa-arena-stats`.
