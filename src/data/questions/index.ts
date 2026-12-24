@@ -17,6 +17,9 @@ export type Question = {
   explanation: string;
   hint: string;
   tags: string[];
+  company?: string;
+  sourceUrl?: string;
+  sourceNote?: string;
 };
 
 export const questions: Question[] = questionBank as Question[];
