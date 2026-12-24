@@ -68,5 +68,199 @@
       "off-by-one"
     ],
     "expectedFix": "int findLargest(vector<int>& nums) {\n    if (nums.empty()) return 0;\n\n    int largest = nums[0];\n\n    for (int i = 1; i < nums.size(); i++) {\n        if (nums[i] > largest) {\n            largest = nums[i];\n        }\n    }\n\n    return largest;\n}"
+  },
+  {
+    "id": "pattern-002",
+    "mode": "pattern",
+    "title": "Search by halving the range",
+    "difficulty": "Easy",
+    "topic": "Binary Search",
+    "language": "cpp",
+    "prompt": "Which problem-solving pattern is being used?",
+    "code": "int low = 0, high = n - 1;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (nums[mid] == target) return mid;\n    if (nums[mid] < target) low = mid + 1;\n    else high = mid - 1;\n}\nreturn -1;",
+    "answer": "Binary Search",
+    "acceptedAnswers": [
+      "Binary search on a sorted array"
+    ],
+    "hint": "Notice what happens to the search interval after every comparison.",
+    "explanation": "Each comparison discards half of the remaining search range. This is binary search and takes O(log n) time on sorted data.",
+    "tags": [
+      "binary-search",
+      "sorted-array"
+    ]
+  },
+  {
+    "id": "pattern-003",
+    "mode": "pattern",
+    "title": "Last-in, first-out processing",
+    "difficulty": "Easy",
+    "topic": "Stack",
+    "language": "cpp",
+    "prompt": "Which data-structure pattern is being used?",
+    "code": "stack<int> st;\nfor (int x : nums) {\n    while (!st.empty() && nums[st.top()] < x) {\n        answer[st.top()] = x;\n        st.pop();\n    }\n    st.push(&x - &x);\n}",
+    "answer": "Monotonic Stack",
+    "acceptedAnswers": [
+      "Monotonic stack",
+      "Monotonic increasing stack"
+    ],
+    "hint": "Think about why smaller elements are repeatedly removed when a larger value arrives.",
+    "explanation": "The stack maintains elements in a monotonic order. A newly encountered larger value resolves the next-greater-element answer for smaller values waiting on the stack.",
+    "tags": [
+      "monotonic-stack",
+      "next-greater-element"
+    ]
+  },
+  {
+    "id": "pattern-004",
+    "mode": "pattern",
+    "title": "Build the answer from smaller states",
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "language": "cpp",
+    "prompt": "Which problem-solving technique is being used?",
+    "code": "vector<int> dp(n + 1, 0);\ndp[0] = 0;\ndp[1] = 1;\nfor (int i = 2; i <= n; i++) {\n    dp[i] = dp[i - 1] + dp[i - 2];\n}\nreturn dp[n];",
+    "answer": "Dynamic Programming",
+    "acceptedAnswers": [
+      "DP",
+      "Tabulation",
+      "Bottom up dynamic programming"
+    ],
+    "hint": "Each state reuses answers that were computed and stored earlier.",
+    "explanation": "The solution stores results for smaller subproblems and builds larger results from them. This is bottom-up dynamic programming (tabulation).",
+    "tags": [
+      "dp",
+      "tabulation"
+    ]
+  },
+  {
+    "id": "pattern-005",
+    "mode": "pattern",
+    "title": "Explore every neighbor once",
+    "difficulty": "Easy",
+    "topic": "Trees & Graphs",
+    "language": "cpp",
+    "prompt": "Which graph traversal is being used?",
+    "code": "queue<int> q;\nq.push(start);\nvisited[start] = true;\nwhile (!q.empty()) {\n    int node = q.front();\n    q.pop();\n    for (int next : adj[node]) {\n        if (!visited[next]) {\n            visited[next] = true;\n            q.push(next);\n        }\n    }\n}",
+    "answer": "Breadth First Search",
+    "acceptedAnswers": [
+      "BFS",
+      "Breadth-first search"
+    ],
+    "hint": "Look at the data structure controlling which node is processed next.",
+    "explanation": "A queue processes discovered nodes in first-in, first-out order, exploring the graph level by level. This is breadth-first search.",
+    "tags": [
+      "bfs",
+      "queue",
+      "graph-traversal"
+    ]
+  },
+  {
+    "id": "problem-002",
+    "mode": "problem",
+    "title": "The next greater element",
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "language": "cpp",
+    "prompt": "Which well-known coding problem does this code most closely solve?",
+    "code": "vector<int> ans(nums.size(), -1);\nstack<int> st;\nfor (int i = 0; i < nums.size(); i++) {\n    while (!st.empty() && nums[st.top()] < nums[i]) {\n        ans[st.top()] = nums[i];\n        st.pop();\n    }\n    st.push(i);\n}\nreturn ans;",
+    "answer": "Next Greater Element",
+    "acceptedAnswers": [
+      "Next Greater Element I",
+      "Next Greater Element in an Array"
+    ],
+    "hint": "For each index, what value is being assigned when a larger number appears to its right?",
+    "explanation": "Indices whose values are smaller than the current value are popped and assigned their next greater element. The unresolved indices remain on a monotonic stack.",
+    "tags": [
+      "monotonic-stack",
+      "next-greater-element"
+    ]
+  },
+  {
+    "id": "problem-003",
+    "mode": "problem",
+    "title": "Count connected groups",
+    "difficulty": "Medium",
+    "topic": "Trees & Graphs",
+    "language": "cpp",
+    "prompt": "Which well-known graph problem does this code most closely solve?",
+    "code": "int count = 0;\nfor (int i = 0; i < n; i++) {\n    if (!visited[i]) {\n        dfs(i, adj, visited);\n        count++;\n    }\n}\nreturn count;",
+    "answer": "Number of Connected Components in an Undirected Graph",
+    "acceptedAnswers": [
+      "Number of connected components",
+      "Connected Components in an Undirected Graph",
+      "Count connected components"
+    ],
+    "hint": "Every time DFS starts from an unvisited vertex, what does that tell you about the graph?",
+    "explanation": "Each DFS started from an unvisited vertex explores one entire connected component. The number of DFS starts is therefore the number of connected components.",
+    "tags": [
+      "dfs",
+      "connected-components"
+    ]
+  },
+  {
+    "id": "problem-004",
+    "mode": "problem",
+    "title": "Choose or skip",
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "language": "cpp",
+    "prompt": "Which well-known coding problem does this recurrence most closely solve?",
+    "code": "int solve(int i, vector<int>& nums, vector<int>& dp) {\n    if (i >= nums.size()) return 0;\n    if (dp[i] != -1) return dp[i];\n    int take = nums[i] + solve(i + 2, nums, dp);\n    int skip = solve(i + 1, nums, dp);\n    return dp[i] = max(take, skip);\n}",
+    "answer": "House Robber",
+    "acceptedAnswers": [
+      "House Robber I",
+      "Maximum sum of non-adjacent elements",
+      "Maximum sum of non adjacent elements"
+    ],
+    "hint": "You are deciding whether to take the current value or leave it, and taking it skips the next index.",
+    "explanation": "The recurrence chooses between robbing the current house and moving two positions ahead, or skipping it and moving one position ahead. Memoization stores each index state.",
+    "tags": [
+      "dp",
+      "memoization",
+      "take-or-skip"
+    ]
+  },
+  {
+    "id": "problem-005",
+    "mode": "problem",
+    "title": "Find the first valid position",
+    "difficulty": "Medium",
+    "topic": "Binary Search",
+    "language": "cpp",
+    "prompt": "Which standard binary-search variant does this code implement?",
+    "code": "int low = 0, high = n;\nwhile (low < high) {\n    int mid = low + (high - low) / 2;\n    if (nums[mid] < target) low = mid + 1;\n    else high = mid;\n}\nreturn low;",
+    "answer": "Lower Bound",
+    "acceptedAnswers": [
+      "First position not less than target",
+      "First element greater than or equal to target"
+    ],
+    "hint": "The search keeps the leftmost position where the condition can still be true.",
+    "explanation": "The algorithm returns the first index whose value is greater than or equal to target, or n if no such element exists. This is lower_bound.",
+    "tags": [
+      "binary-search",
+      "lower-bound"
+    ]
+  },
+  {
+    "id": "pattern-006",
+    "mode": "pattern",
+    "title": "Move through a tree recursively",
+    "difficulty": "Easy",
+    "topic": "Trees",
+    "language": "cpp",
+    "prompt": "Which tree traversal strategy is represented?",
+    "code": "void inorder(TreeNode* root) {\n    if (!root) return;\n    inorder(root->left);\n    cout << root->val << ' ';\n    inorder(root->right);\n}",
+    "answer": "Inorder Traversal",
+    "acceptedAnswers": [
+      "Inorder",
+      "Depth first traversal inorder"
+    ],
+    "hint": "Track whether the node is processed before or after its left and right subtrees.",
+    "explanation": "The current node is processed between the recursive calls for its left and right children: left, root, right. That is inorder traversal.",
+    "tags": [
+      "tree",
+      "dfs",
+      "inorder"
+    ]
   }
 ]
