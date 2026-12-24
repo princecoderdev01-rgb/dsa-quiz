@@ -262,5 +262,378 @@
       "dfs",
       "inorder"
     ]
+  },
+  {
+    "id": "jp-001",
+    "mode": "problem",
+    "title": "Find the Maximum Depth of a Binary Tree",
+    "difficulty": "Easy",
+    "topic": "Tree",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int maxDepth(TreeNode* root) {\n    if (root == nullptr) return 0;\n    int left = maxDepth(root->left);\n    int right = maxDepth(root->right);\n    return 1 + max(left, right);\n}",
+    "answer": "Find the Maximum Depth of a Binary Tree",
+    "acceptedAnswers": [
+      "Maximum Depth of Binary Tree",
+      "Maximum Depth of a Binary Tree"
+    ],
+    "hint": "What does the recursion return for an empty subtree, and how are the two child results combined?",
+    "explanation": "The recursion computes the height of each subtree. A node's depth is one plus the larger of its left and right subtree depths.",
+    "tags": [
+      "tree",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "jp-002",
+    "mode": "problem",
+    "title": "Find the Lowest Common Ancestor of a Binary Search Tree",
+    "difficulty": "Easy",
+    "topic": "Tree",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    if (p->val < root->val && q->val < root->val)\n        return lowestCommonAncestor(root->left, p, q);\n    if (p->val > root->val && q->val > root->val)\n        return lowestCommonAncestor(root->right, p, q);\n    return root;\n}",
+    "answer": "Find the Lowest Common Ancestor of a Binary Search Tree",
+    "acceptedAnswers": [
+      "Lowest Common Ancestor of a BST",
+      "Lowest Common Ancestor of BST"
+    ],
+    "hint": "Use the BST ordering. What does it mean if p and q fall on opposite sides of the current node?",
+    "explanation": "If both targets are smaller, move left; if both are larger, move right. Otherwise the current node is where their paths split, so it is the LCA.",
+    "tags": [
+      "tree",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "jp-003",
+    "mode": "problem",
+    "title": "Check if an Array Contains Any Duplicate Values",
+    "difficulty": "Easy",
+    "topic": "Array",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "bool containsDuplicate(vector<int>& nums) {\n    unordered_set<int> seen;\n    for (int x : nums) {\n        if (seen.count(x)) return true;\n        seen.insert(x);\n    }\n    return false;\n}",
+    "answer": "Check if an Array Contains Any Duplicate Values",
+    "acceptedAnswers": [
+      "Contains Duplicate",
+      "Contains Duplicate II"
+    ],
+    "hint": "What does finding a value already in the set tell you?",
+    "explanation": "The set stores values seen so far. Encountering a value already present proves that at least one duplicate exists.",
+    "tags": [
+      "array",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "jp-004",
+    "mode": "problem",
+    "title": "Backspace String Compare",
+    "difficulty": "Easy",
+    "topic": "Two Pointers",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "bool backspaceCompare(string s, string t) {\n    int i = s.size() - 1, j = t.size() - 1;\n    int skipS = 0, skipT = 0;\n    while (i >= 0 || j >= 0) {\n        while (i >= 0 && (skipS || s[i] == '#')) {\n            if (s[i--] == '#') skipS++; else skipS--;\n        }\n        while (j >= 0 && (skipT || t[j] == '#')) {\n            if (t[j--] == '#') skipT++; else skipT--;\n        }\n        if (i >= 0 && j >= 0 && s[i] != t[j]) return false;\n        if ((i >= 0) != (j >= 0)) return false;\n        i--; j--;\n    }\n    return true;\n}",
+    "answer": "Backspace String Compare",
+    "acceptedAnswers": [
+      "Backspace String Compare"
+    ],
+    "hint": "The strings are scanned from the end. What does '#' do to the next character encountered?",
+    "explanation": "Two pointers scan backward while skip counters simulate backspaces. The remaining visible characters are compared without constructing edited strings.",
+    "tags": [
+      "two-pointers",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "jp-005",
+    "mode": "problem",
+    "title": "Find a Peak Element in an Array",
+    "difficulty": "Medium",
+    "topic": "Binary Search",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int findPeakElement(vector<int>& nums) {\n    int low = 0, high = nums.size() - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] > nums[mid + 1]) high = mid;\n        else low = mid + 1;\n    }\n    return low;\n}",
+    "answer": "Find a Peak Element in an Array",
+    "acceptedAnswers": [
+      "Peak Element",
+      "Find Peak Element"
+    ],
+    "hint": "The comparison is between mid and mid + 1. Which side must contain a peak?",
+    "explanation": "If the sequence descends at mid, a peak exists at mid or to its left; otherwise a peak exists to the right. The search interval halves each iteration.",
+    "tags": [
+      "binary-search",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "jp-006",
+    "mode": "problem",
+    "title": "Koko Eating Bananas at Minimum Speed",
+    "difficulty": "Medium",
+    "topic": "Binary Search",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int minEatingSpeed(vector<int>& piles, int h) {\n    int low = 1, high = *max_element(piles.begin(), piles.end());\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        long long hours = 0;\n        for (int p : piles) hours += (p + mid - 1) / mid;\n        if (hours <= h) high = mid;\n        else low = mid + 1;\n    }\n    return low;\n}",
+    "answer": "Koko Eating Bananas at Minimum Speed",
+    "acceptedAnswers": [
+      "Koko Eating Bananas"
+    ],
+    "hint": "The answer is a speed. If a speed is feasible, what can you say about every larger speed?",
+    "explanation": "Feasibility is monotonic: if Koko can finish at speed k, any faster speed also works. Binary search finds the smallest feasible speed.",
+    "tags": [
+      "binary-search",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "jp-007",
+    "mode": "problem",
+    "title": "Longest Subarray of 1s After Deleting One Element",
+    "difficulty": "Medium",
+    "topic": "Sliding Window",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int longestSubarray(vector<int>& nums) {\n    int left = 0, zeros = 0, best = 0;\n    for (int right = 0; right < nums.size(); right++) {\n        if (nums[right] == 0) zeros++;\n        while (zeros > 1) {\n            if (nums[left] == 0) zeros--;\n            left++;\n        }\n        best = max(best, right - left);\n    }\n    return best;\n}",
+    "answer": "Longest Subarray of 1s After Deleting One Element",
+    "acceptedAnswers": [
+      "Longest Subarray of 1s After Deleting One Element"
+    ],
+    "hint": "The window may contain at most one zero. Why is the candidate length right - left rather than right - left + 1?",
+    "explanation": "The window maintains at most one zero, which is the element we delete. Its resulting length is one less than the window size, so the candidate is right - left.",
+    "tags": [
+      "sliding-window",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "jp-008",
+    "mode": "problem",
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "topic": "Two Pointers",
+    "language": "cpp",
+    "company": "JP Morgan",
+    "sourceUrl": "https://useastra.in/dsa/companies/jp-morgan-chase",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "void sortColors(vector<int>& nums) {\n    int low = 0, mid = 0, high = nums.size() - 1;\n    while (mid <= high) {\n        if (nums[mid] == 0) swap(nums[low++], nums[mid++]);\n        else if (nums[mid] == 1) mid++;\n        else swap(nums[mid], nums[high--]);\n    }\n}",
+    "answer": "Sort Colors",
+    "acceptedAnswers": [
+      "Sort Colors",
+      "Dutch National Flag"
+    ],
+    "hint": "Three values are arranged in one pass using three boundaries. What are the three regions being maintained?",
+    "explanation": "The Dutch National Flag algorithm maintains regions for 0s, 1s, and 2s. The low, mid, and high pointers partition the array in linear time.",
+    "tags": [
+      "two-pointers",
+      "jp-morgan"
+    ]
+  },
+  {
+    "id": "gs-001",
+    "mode": "problem",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "topic": "Array",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int maxProfit(vector<int>& prices) {\n    int minPrice = INT_MAX, best = 0;\n    for (int price : prices) {\n        minPrice = min(minPrice, price);\n        best = max(best, price - minPrice);\n    }\n    return best;\n}",
+    "answer": "Best Time to Buy and Sell Stock",
+    "acceptedAnswers": [
+      "Best Time to Buy and Sell Stock"
+    ],
+    "hint": "At each day, what is the cheapest buying price seen before considering today's sale?",
+    "explanation": "Track the minimum price seen so far and calculate the profit from selling today. Update the best profit in one pass.",
+    "tags": [
+      "array",
+      "goldman-sachs"
+    ]
+  },
+  {
+    "id": "gs-002",
+    "mode": "problem",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "topic": "Binary Search",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int findMin(vector<int>& nums) {\n    int low = 0, high = nums.size() - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] > nums[high]) low = mid + 1;\n        else high = mid;\n    }\n    return nums[low];\n}",
+    "answer": "Find Minimum in Rotated Sorted Array",
+    "acceptedAnswers": [
+      "Find Minimum in Rotated Sorted Array"
+    ],
+    "hint": "Compare the middle value with the rightmost value. Which half must contain the rotation point?",
+    "explanation": "If nums[mid] is greater than nums[high], the minimum lies to the right. Otherwise it lies at mid or to the left.",
+    "tags": [
+      "binary-search",
+      "goldman-sachs"
+    ]
+  },
+  {
+    "id": "gs-003",
+    "mode": "problem",
+    "title": "Same Tree",
+    "difficulty": "Easy",
+    "topic": "Tree",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "bool isSameTree(TreeNode* p, TreeNode* q) {\n    if (!p && !q) return true;\n    if (!p || !q) return false;\n    if (p->val != q->val) return false;\n    return isSameTree(p->left, q->left) &&\n           isSameTree(p->right, q->right);\n}",
+    "answer": "Same Tree",
+    "acceptedAnswers": [
+      "Same Tree"
+    ],
+    "hint": "What are the base cases when one or both current nodes are null?",
+    "explanation": "The trees are equal if both nodes are null, or if both exist, have equal values, and their corresponding left and right subtrees are equal.",
+    "tags": [
+      "tree",
+      "goldman-sachs"
+    ]
+  },
+  {
+    "id": "gs-004",
+    "mode": "problem",
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int maxProduct(vector<int>& nums) {\n    int mx = nums[0], mn = nums[0], ans = nums[0];\n    for (int i = 1; i < nums.size(); i++) {\n        if (nums[i] < 0) swap(mx, mn);\n        mx = max(nums[i], mx * nums[i]);\n        mn = min(nums[i], mn * nums[i]);\n        ans = max(ans, mx);\n    }\n    return ans;\n}",
+    "answer": "Maximum Product Subarray",
+    "acceptedAnswers": [
+      "Maximum Product Subarray"
+    ],
+    "hint": "Why must we track both the maximum and minimum product ending at the current position?",
+    "explanation": "A negative number can turn the smallest negative product into the largest positive product. Keeping both extremes preserves the information needed at the next index.",
+    "tags": [
+      "dynamic-programming",
+      "goldman-sachs"
+    ]
+  },
+  {
+    "id": "gs-005",
+    "mode": "problem",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "topic": "Two Pointers",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int trap(vector<int>& height) {\n    int left = 0, right = height.size() - 1;\n    int leftMax = 0, rightMax = 0, water = 0;\n    while (left < right) {\n        if (height[left] < height[right]) {\n            leftMax = max(leftMax, height[left]);\n            water += leftMax - height[left++];\n        } else {\n            rightMax = max(rightMax, height[right]);\n            water += rightMax - height[right--];\n        }\n    }\n    return water;\n}",
+    "answer": "Trapping Rain Water",
+    "acceptedAnswers": [
+      "Trapping Rain Water"
+    ],
+    "hint": "Which side can be finalized when its current boundary is lower than the opposite boundary?",
+    "explanation": "The lower boundary determines the maximum water level that can be guaranteed on that side. Move that pointer inward while maintaining the maximum wall seen so far.",
+    "tags": [
+      "two-pointers",
+      "goldman-sachs"
+    ]
+  },
+  {
+    "id": "gs-006",
+    "mode": "problem",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "topic": "Strings",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "string longestPalindrome(string s) {\n    int start = 0, best = 1;\n    for (int i = 0; i < s.size(); i++) {\n        for (int l = i, r = i; l >= 0 && r < s.size() && s[l] == s[r]; l--, r++) {\n            if (r - l + 1 > best) start = l, best = r - l + 1;\n        }\n        for (int l = i, r = i + 1; l >= 0 && r < s.size() && s[l] == s[r]; l--, r++) {\n            if (r - l + 1 > best) start = l, best = r - l + 1;\n        }\n    }\n    return s.substr(start, best);\n}",
+    "answer": "Longest Palindromic Substring",
+    "acceptedAnswers": [
+      "Longest Palindromic Substring"
+    ],
+    "hint": "A palindrome can have one center character or a gap between two center characters. How does the code cover both?",
+    "explanation": "Expand around every possible odd and even center. Each expansion continues while the two characters match and records the longest valid substring.",
+    "tags": [
+      "strings",
+      "goldman-sachs"
+    ]
+  },
+  {
+    "id": "gs-007",
+    "mode": "problem",
+    "title": "Maximum Depth of a Binary Tree",
+    "difficulty": "Easy",
+    "topic": "Tree",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "int maxDepth(TreeNode* root) {\n    if (!root) return 0;\n    return 1 + max(maxDepth(root->left), maxDepth(root->right));\n}",
+    "answer": "Maximum Depth of a Binary Tree",
+    "acceptedAnswers": [
+      "Maximum Depth of Binary Tree"
+    ],
+    "hint": "What tree property is returned by each recursive call?",
+    "explanation": "Each call returns the height of its subtree. The current node contributes one level plus the maximum depth of its children.",
+    "tags": [
+      "tree",
+      "goldman-sachs"
+    ]
+  },
+  {
+    "id": "gs-008",
+    "mode": "problem",
+    "title": "Find the Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "topic": "Tree",
+    "language": "cpp",
+    "company": "Goldman Sachs",
+    "sourceUrl": "https://useastra.in/dsa/companies/goldman-sachs",
+    "sourceNote": "Problem title listed in Astra's company-wise DSA sheet; code snippet and learning explanation authored for this quiz.",
+    "prompt": "Identify the coding problem represented by this C++ solution pattern.",
+    "code": "TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    if (!root || root == p || root == q) return root;\n    TreeNode* left = lowestCommonAncestor(root->left, p, q);\n    TreeNode* right = lowestCommonAncestor(root->right, p, q);\n    if (left && right) return root;\n    return left ? left : right;\n}",
+    "answer": "Find the Lowest Common Ancestor of a Binary Tree",
+    "acceptedAnswers": [
+      "Lowest Common Ancestor of a Binary Tree"
+    ],
+    "hint": "If one target is found in the left subtree and the other in the right, what must the current node be?",
+    "explanation": "A node that receives a non-null result from both subtrees is the lowest common ancestor. Otherwise propagate the non-null result upward.",
+    "tags": [
+      "tree",
+      "goldman-sachs"
+    ]
   }
 ]
